@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------
+   Brand tokens — Cuts 4 Craft
+   rosewood comes straight from the logo; everything else is tuned
+   around it (paper, wine ink, blush, antique foil, slate).
+------------------------------------------------------------------ */
+@theme {
+  --color-paper: #fbf6f4;
+  --color-paper-deep: #f4e9e6;
+  --color-blush: #eed9d6;
+  --color-rosewood: #955961;
+  --color-rosewood-dark: #7a434b;
+  --color-wine: #3a1e25;
+  --color-wine-soft: #6b4a50;
+  --color-foil: #b08d57;
+  --color-foil-light: #d8c09a;
+  --color-slate: #2b2f36;
+
+  --font-display: "Bodoni Moda Variable", "Bodoni Moda", Didot, "Times New Roman", serif;
+  --font-sans: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Pinyon Script", "Great Vibes", cursive;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-flicker: flicker 1.6s ease-in-out infinite;
+  --animate-eq: eq 0.9s ease-in-out infinite;
+  --animate-dust: dust 11s linear infinite;
+  --animate-kenburns: kenburns 14s ease-out both;
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+  }
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes flicker {
+    0%, 100% { transform: scale(1, 1); }
+    30% { transform: scale(0.94, 1.06); }
+    60% { transform: scale(1.04, 0.95); }
+  }
+  @keyframes eq {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes dust {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    12% { opacity: 1; }
+    88% { opacity: 0.8; }
+    100% { transform: translateY(-110cqh) translateX(12px); opacity: 0; }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.14); }
+    to { transform: scale(1); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* Invitation tokens — every template sets these CSS variables inline,
+   so one set of section components can wear many different designs. */
+@theme inline {
+  --color-inv-bg: var(--inv-bg);
+  --color-inv-surface: var(--inv-surface);
+  --color-inv-ink: var(--inv-ink);
+  --color-inv-muted: var(--inv-muted);
+  --color-inv-accent: var(--inv-accent);
+  --color-inv-accent-2: var(--inv-accent-2);
+  --color-inv-on-accent: var(--inv-on-accent);
+}
+
+@utility font-inv-display {
+  font-family: var(--inv-font-display);
+}
+@utility font-inv-script {
+  font-family: var(--inv-font-script);
+}
+@utility font-inv-body {
+  font-family: var(--inv-font-body);
+}
+
+/* Fluid type for invitation covers: fs-60 is 60px on a 375px-wide invitation,
+   shrinks with narrower phones and never grows past 60px. Needs an @container parent. */
+@utility fs-* {
+  font-size: min(calc(--value(integer) * 1px), calc(--value(integer) * 0.2667cqw));
+}
+
+/* Dashed "cut line" — the brand's signature stroke */
+@utility cut-line {
+  background-image: linear-gradient(to right, currentColor 55%, transparent 0);
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-paper font-sans text-wine antialiased;
+    font-feature-settings: "kern", "liga";
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-rosewood text-paper;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-rosewood;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
