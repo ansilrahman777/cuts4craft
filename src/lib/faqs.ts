@@ -37,7 +37,7 @@ export const faqs = [
   },
   {
     q: "Do you also make printed invitation cards?",
-    a: "Yes. Our craft studio makes printed and handmade cards, welcome boards, favour tags, thank-you cards and QR guest cards that match your digital invitation.",
+    a: "Yes. We also design printed cards, welcome boards, favour tags, thank-you cards and QR guest cards that match your digital invitation.",
   },
   {
     q: "Do you work with customers outside Kerala and the UAE?",

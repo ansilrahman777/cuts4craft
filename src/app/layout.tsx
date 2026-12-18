@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: [...site.keywords],
   applicationName: site.name,
-  authors: [{ name: site.name }],
-  creator: site.name,
+  authors: [{ name: site.poweredBy.name, url: site.poweredBy.url }],
+  creator: site.poweredBy.name,
   publisher: site.name,
   category: "Invitations & stationery",
   alternates: { canonical: "/" },
@@ -25,12 +25,12 @@ export const metadata: Metadata = {
     locale: site.locale,
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Digital & handcrafted invitations`,
+    title: `${site.name} — Digital invitations`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Digital & handcrafted invitations`,
+    title: `${site.name} — Digital invitations`,
     description: site.description,
   },
   robots: {
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#955961",
+  themeColor: "#8a5658",
   width: "device-width",
   initialScale: 1,
 };

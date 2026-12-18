@@ -7,7 +7,7 @@ import { MusicLibrary } from "@/components/site/MusicLibrary";
 export const metadata: Metadata = pageMeta({
   title: "Services — Digital Invitations for Every Occasion",
   description:
-    "Digital invitation websites for weddings, Nikah, engagements, save the dates, haldi & mehendi, birthdays, baby showers, naming ceremonies, housewarmings, anniversaries and corporate events — plus printed cards and signage.",
+    "Digital invitation websites for weddings, Nikah, engagements, birthdays, baby showers, housewarmings and more — with music, photos and RSVP, plus printed cards.",
   path: "/services",
   keywords: ["invitation services", "digital invitation design", "custom invitation", "printed invitation cards"],
 });
@@ -42,9 +42,9 @@ export default function ServicesPage() {
           <ul className="mt-14 grid gap-10 md:grid-cols-3">
             {tiers.map((t) => (
               <li key={t.name}>
-                <div aria-hidden className="h-px cut-line text-rosewood/50" />
+                <div aria-hidden className="h-px dash-line text-rose/50" />
                 <h3 className="mt-6 font-display text-3xl">{t.name}</h3>
-                <p className="mt-3 leading-relaxed text-wine-soft">{t.text}</p>
+                <p className="mt-3 leading-relaxed text-plum-soft">{t.text}</p>
               </li>
             ))}
           </ul>

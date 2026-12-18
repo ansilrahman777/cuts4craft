@@ -45,7 +45,7 @@ export default async function CategoryPage({ params }: Props) {
       >
         <div className="mt-8 flex flex-wrap gap-2">
           {cat.includes.map((i) => (
-            <span key={i} className="rounded-full border border-wine/15 px-4 py-1.5 text-sm text-wine-soft">
+            <span key={i} className="rounded-full border border-plum/15 px-4 py-1.5 text-sm text-plum-soft">
               {i}
             </span>
           ))}
@@ -62,14 +62,14 @@ export default async function CategoryPage({ params }: Props) {
             <TemplateCard key={t.slug} tpl={t} />
           ))}
           <a
-            href={whatsappLink(`Hi Cuts 4 Craft! I'd like a custom ${cat.name.toLowerCase()} invitation.`)}
+            href={whatsappLink(`Hi INVITO! I'd like a custom ${cat.name.toLowerCase()} invitation.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex aspect-1/2 flex-col items-center justify-center rounded-[1.9rem] border border-dashed border-wine/30 p-6 text-center transition-colors hover:border-rosewood"
+            className="group flex aspect-1/2 flex-col items-center justify-center rounded-[1.9rem] border border-dashed border-plum/30 p-6 text-center transition-colors hover:border-rose"
           >
             <span className="font-display text-2xl">A design of your own</span>
-            <span className="mt-3 text-sm text-wine-soft">Share your theme, colours or a reference and we&rsquo;ll create it.</span>
-            <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-rosewood px-5 py-2.5 text-sm text-paper">
+            <span className="mt-3 text-sm text-plum-soft">Share your theme, colours or a reference and we&rsquo;ll create it.</span>
+            <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-rose px-5 py-2.5 text-sm text-paper">
               <WhatsAppIcon className="size-4" /> Ask on WhatsApp
             </span>
           </a>
@@ -79,9 +79,9 @@ export default async function CategoryPage({ params }: Props) {
       <section className="bg-paper-deep">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-2">
           <div>
-            <h2 className="font-display text-4xl leading-tight">About our {cat.name.toLowerCase()} invitations</h2>
+            <h2 className="font-brand text-4xl leading-tight">About our {cat.name.toLowerCase()} invitations</h2>
             {cat.body.map((p) => (
-              <p key={p.slice(0, 20)} className="mt-5 max-w-xl text-lg leading-relaxed text-wine-soft">
+              <p key={p.slice(0, 20)} className="mt-5 max-w-xl text-lg leading-relaxed text-plum-soft">
                 {p}
               </p>
             ))}
@@ -89,7 +89,7 @@ export default async function CategoryPage({ params }: Props) {
               href={whatsappLink(pricingMessage(`${cat.name} invitation`))}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-wine px-6 py-3.5 text-sm font-medium text-paper hover:bg-rosewood"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-plum px-6 py-3.5 text-sm font-medium text-paper hover:bg-rose"
             >
               <WhatsAppIcon className="size-4" /> Get pricing for a {cat.name.toLowerCase()} invitation
             </a>
@@ -99,9 +99,9 @@ export default async function CategoryPage({ params }: Props) {
             <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
               {features.map((f) => (
                 <li key={f.name} className="py-3">
-                  <div aria-hidden className="mb-3 h-px cut-line text-rosewood/40" />
+                  <div aria-hidden className="mb-3 h-px dash-line text-rose/40" />
                   <p className="font-medium">{f.name}</p>
-                  <p className="mt-1 text-sm text-wine-soft">{f.text}</p>
+                  <p className="mt-1 text-sm text-plum-soft">{f.text}</p>
                 </li>
               ))}
             </ul>
@@ -110,11 +110,11 @@ export default async function CategoryPage({ params }: Props) {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-        <h2 className="font-display text-3xl">Other occasions</h2>
+        <h2 className="font-brand text-3xl">Other occasions</h2>
         <ul className="mt-6 flex flex-wrap gap-2">
           {others.map((o) => (
             <li key={o.slug}>
-              <Link href={`/services/${o.slug}`} className="inline-block rounded-full border border-wine/15 px-5 py-2.5 text-sm hover:border-rosewood hover:text-rosewood">
+              <Link href={`/services/${o.slug}`} className="inline-block rounded-full border border-plum/15 px-5 py-2.5 text-sm hover:border-rose hover:text-rose">
                 {o.name} invitations
               </Link>
             </li>

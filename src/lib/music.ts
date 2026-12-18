@@ -1,6 +1,6 @@
 /**
  * Background music library. Every track here is an original composition
- * synthesised for Cuts 4 Craft (see scripts/compose-music.py), so it is free
+ * synthesised for INVITO (see scripts/compose-music.py), so it is free
  * to use. To add a client's own song, drop an MP3 they have the rights to in
  * /public/music and add an entry below.
  */

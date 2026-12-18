@@ -1,7 +1,7 @@
 export const products = [
   {
     name: "Printed invitation cards",
-    text: "Matching paper cards for elders and close family — foil, embossing, laser-cut and handmade finishes.",
+    text: "Matching paper cards for elders and close family — foil, embossing and laser-cut finishes.",
   },
   {
     name: "Video invitations",
@@ -17,7 +17,7 @@ export const products = [
   },
   {
     name: "Thank-you cards & favour tags",
-    text: "Return-gift tags, thank-you notes and favour labels cut and printed to match.",
+    text: "Return-gift tags, thank-you notes and favour labels printed to match.",
   },
   {
     name: "QR guest cards",

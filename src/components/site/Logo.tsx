@@ -1,15 +1,16 @@
-import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
+import { InvitoWordmark } from "./InvitoLogo";
 
+/** Minimal INVITO wordmark — letters only. */
 export function Logo({ className, light = false }: { className?: string; light?: boolean }) {
   return (
-    <Link href="/" className={clsx("group inline-flex items-center gap-3", className)} aria-label="Cuts 4 Craft — home">
-      <Image src="/logo.png" alt="" width={44} height={44} priority className="size-11 rounded-full transition-transform duration-500 ease-paper group-hover:rotate-12" />
-      <span className="flex flex-col leading-none">
-        <span className={clsx("font-display text-xl font-medium tracking-tight", light ? "text-paper" : "text-wine")}>Cuts 4 Craft</span>
-        <span className={clsx("mt-1 text-xs tracking-wide", light ? "text-blush/70" : "text-wine-soft")}>Art &amp; Craft</span>
-      </span>
+    <Link href="/" className={clsx("inline-flex items-center py-1", className)} aria-label="INVITO — home">
+      <InvitoWordmark
+        title=""
+        aria-hidden
+        className={clsx("h-8 w-auto transition-colors duration-500 sm:h-9", light ? "text-paper" : "text-plum")}
+      />
     </Link>
   );
 }

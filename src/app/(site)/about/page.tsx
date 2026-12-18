@@ -6,16 +6,16 @@ import { getTemplate } from "@/lib/templates";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About Cuts 4 Craft — Art & Craft Invitation Studio",
+  title: "About INVITO — Digital Invitation Studio",
   description:
-    "Cuts 4 Craft is an art and craft studio making digital invitation websites and handmade cards for weddings, Nikah, birthdays and family celebrations across India and the UAE.",
+    "INVITO is a digital invitation studio making invitation websites and matching printed cards for weddings, Nikah, birthdays and family celebrations across India and the UAE.",
   path: "/about",
 });
 
 const beliefs = [
   {
-    name: "Craft first",
-    text: "We come from paper — cutting, folding, layering. That's why our digital invitations open like envelopes and doors, and why the details are drawn, not downloaded.",
+    name: "Designed, not templated",
+    text: "Every design starts with typography, ornament and colour chosen for the occasion — the way a printed card would be — then we bring it to life with motion, music and photos.",
   },
   {
     name: "Made for your family",
@@ -28,17 +28,17 @@ const beliefs = [
 ];
 
 export default function AboutPage() {
-  const a = getTemplate("kasavu-gold")!;
+  const a = getTemplate("kasavu-petal")!;
   const b = getTemplate("emerald-arch")!;
   return (
     <>
       <PageHero
         crumbs={[{ name: "About", path: "/about" }]}
-        title="An art & craft studio that makes invitations"
-        intro="Cuts 4 Craft designs invitations people actually open — digital invitation websites for the phone, and printed, handmade pieces for the hand."
+        title="A studio for invitations people actually open"
+        intro="INVITO designs invitation websites for the phone, with matching printed pieces for the people who still love paper."
       />
       <section className="mx-auto grid max-w-7xl items-center gap-16 px-5 pb-24 sm:px-8 lg:grid-cols-2">
-        <div className="space-y-6 text-lg leading-relaxed text-wine-soft">
+        <div className="space-y-6 text-lg leading-relaxed text-plum-soft">
           <p>
             An invitation is the first thing guests hold of your celebration. Today most of them arrive on WhatsApp, so we treat the link with the
             same respect a printed card gets: good typography, considered colour and a little moment of delight when it opens.
@@ -49,7 +49,7 @@ export default function AboutPage() {
           </p>
           <p>
             We work with families across Kerala, the rest of India and the UAE, entirely over WhatsApp.{" "}
-            <Link href="/contact" className="text-rosewood underline decoration-dashed underline-offset-4">
+            <Link href="/contact" className="text-rose underline decoration-dashed underline-offset-4">
               Say hello
             </Link>
             .
@@ -70,13 +70,13 @@ export default function AboutPage() {
       </section>
       <section className="bg-paper-deep">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-          <h2 className="font-display text-4xl sm:text-5xl">What we care about</h2>
+          <h2 className="font-brand text-4xl sm:text-5xl">What we care about</h2>
           <ul className="mt-14 grid gap-12 md:grid-cols-3">
             {beliefs.map((b) => (
               <li key={b.name}>
-                <div aria-hidden className="h-px cut-line text-rosewood/50" />
+                <div aria-hidden className="h-px dash-line text-rose/50" />
                 <h3 className="mt-6 font-display text-3xl">{b.name}</h3>
-                <p className="mt-3 leading-relaxed text-wine-soft">{b.text}</p>
+                <p className="mt-3 leading-relaxed text-plum-soft">{b.text}</p>
               </li>
             ))}
           </ul>

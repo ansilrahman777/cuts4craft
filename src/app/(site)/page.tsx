@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { FeaturedDesigns, Features, OccasionGrid, Products } from "@/components/home/HomeSections";
+import { FeaturedDesigns, Features, NikahCollection, OccasionGrid, Products } from "@/components/home/HomeSections";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { CtaBand } from "@/components/site/Blocks";
 import { site } from "@/lib/site";
@@ -17,6 +17,7 @@ export default function HomePage() {
       <Hero />
       <OccasionGrid />
       <FeaturedDesigns />
+      <NikahCollection />
       <Features />
       <HowItWorks />
       <Products />

@@ -13,7 +13,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
         const isOpen = open === i;
         const id = `faq-${i}`;
         return (
-          <li key={f.q} className="border-b border-wine/10">
+          <li key={f.q} className="border-b border-plum/10">
             <h2>
               <button
                 type="button"
@@ -23,7 +23,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
                 className="flex w-full items-center justify-between gap-6 py-6 text-left font-display text-xl sm:text-2xl"
               >
                 {f.q}
-                <Plus className={clsx("size-5 shrink-0 text-rosewood transition-transform duration-300", isOpen && "rotate-45")} aria-hidden />
+                <Plus className={clsx("size-5 shrink-0 text-rose transition-transform duration-300", isOpen && "rotate-45")} aria-hidden />
               </button>
             </h2>
             <motion.div
@@ -34,7 +34,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
               className="overflow-hidden"
               inert={!isOpen}
             >
-              <p className="max-w-2xl pb-7 text-lg leading-relaxed text-wine-soft">{f.a}</p>
+              <p className="max-w-2xl pb-7 text-lg leading-relaxed text-plum-soft">{f.a}</p>
             </motion.div>
           </li>
         );

@@ -7,7 +7,7 @@ import { JsonLd, faqLd, pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "FAQ — Digital Invitations, RSVP, Pricing & Delivery",
   description:
-    "Answers about Cuts 4 Craft digital invitations: how guests open them, languages, RSVP, music, multiple events, printed cards, timelines and pricing.",
+    "Answers about INVITO digital invitations: how guests open them, languages, RSVP, music, multiple events, printed cards, timelines and pricing.",
   path: "/faq",
 });
 

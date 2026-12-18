@@ -56,11 +56,13 @@ export function Rise({
   as?: "div" | "p" | "h1" | "span";
 }) {
   const { still, play } = useCoverMotion();
+  // Thumbnails sit on listing pages, which have their own <h1>.
+  const tag = still && as === "h1" ? "p" : as;
   if (still) {
-    const Tag = as;
+    const Tag = tag;
     return <Tag className={className}>{children}</Tag>;
   }
-  const M = motion[as];
+  const M = motion[tag];
   return (
     <M
       className={className}
@@ -80,6 +82,9 @@ export const coverDate = (events: InvEvent[]) => {
 
 /** "Punkunnam, Thrissur, Kerala" → "Thrissur, Kerala" */
 export const cityOf = (address: string) => address.split(",").map((s) => s.trim()).slice(-2).join(", ");
+
+/** Heading tag for cover titles written without <Rise>. */
+export const useCoverHeading = () => (useCoverMotion().still ? "p" : "h1");
 
 /** Image `sizes` for covers: tiny in thumbnails, full width in demos. */
 export const useCoverSizes = (full = "100vw") => (useCoverMotion().still ? "260px" : full);

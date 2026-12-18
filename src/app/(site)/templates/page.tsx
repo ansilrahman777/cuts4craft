@@ -20,7 +20,7 @@ export default function TemplatesPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "Cuts 4 Craft invitation designs",
+          name: "INVITO invitation designs",
           numberOfItems: templates.length,
           itemListElement: templates.map((t, i) => ({
             "@type": "ListItem",

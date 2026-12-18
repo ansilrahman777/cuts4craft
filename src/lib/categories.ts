@@ -37,12 +37,12 @@ export const categories: Category[] = [
     intro:
       "A wedding invitation your guests open like an envelope — then find the muhurtham time, the reception venue and the route on one page.",
     body: [
-      "Every Cuts 4 Craft wedding invitation is a small website built for your day. Guests tap to open, see your names and date, and scroll through each function — betrothal, wedding, reception — with times, venues and a one-tap Google Maps link.",
-      "Choose a preset design and we customise the colours, fonts, wording and language, or ask us to create something entirely new. Pair it with printed cards from our craft studio for elders who prefer paper.",
+      "Every INVITO wedding invitation is a small website built for your day. Guests tap to open, see your names and date, and scroll through each function — betrothal, wedding, reception — with times, venues and a one-tap Google Maps link.",
+      "Choose a preset design and we customise the colours, fonts, wording and language, or ask us to create something entirely new. Pair it with matching printed cards for elders who prefer paper.",
     ],
     includes: ["Wedding ceremony", "Reception", "Church wedding", "Temple wedding", "Destination wedding"],
     keywords: ["digital wedding invitation", "wedding invitation website", "Kerala wedding invitation", "wedding e-invite UAE"],
-    tone: { bg: "#955961", ink: "#fbf6f4" },
+    tone: { bg: "#8a5658", ink: "#f8f3f2" },
   },
   {
     slug: "nikah",
@@ -75,7 +75,7 @@ export const categories: Category[] = [
     ],
     includes: ["Ring ceremony", "Betrothal", "Nischayam", "Mangni"],
     keywords: ["engagement invitation", "betrothal invitation", "ring ceremony invitation", "digital engagement invite"],
-    tone: { bg: "#e7c9c3", ink: "#3a1e25" },
+    tone: { bg: "#e7c9c3", ink: "#3b2a2e" },
   },
   {
     slug: "save-the-date",
@@ -105,7 +105,7 @@ export const categories: Category[] = [
     ],
     includes: ["Haldi", "Mehendi", "Mylanchi", "Sangeet", "Bridal shower"],
     keywords: ["haldi invitation", "mehendi invitation", "mylanchi invitation", "sangeet invitation"],
-    tone: { bg: "#e2b33c", ink: "#3a1e25" },
+    tone: { bg: "#e2b33c", ink: "#3b2a2e" },
   },
   {
     slug: "birthday",
@@ -120,7 +120,7 @@ export const categories: Category[] = [
     ],
     includes: ["First birthday", "Kids' party", "Milestone birthday", "Surprise party"],
     keywords: ["birthday invitation", "first birthday invitation", "digital birthday invite", "kids party invitation"],
-    tone: { bg: "#f2b8c6", ink: "#3a1e25" },
+    tone: { bg: "#f2b8c6", ink: "#3b2a2e" },
   },
   {
     slug: "baby-shower",
@@ -195,7 +195,7 @@ export const categories: Category[] = [
     ],
     includes: ["Inauguration", "Product launch", "Annual day", "Conference", "Gala dinner"],
     keywords: ["corporate event invitation", "inauguration invitation", "launch event invitation"],
-    tone: { bg: "#1d2027", ink: "#d8c09a" },
+    tone: { bg: "#2d2024", ink: "#f1d9d5" },
   },
 ];
 

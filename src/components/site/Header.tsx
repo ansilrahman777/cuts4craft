@@ -25,17 +25,19 @@ export function Header() {
   }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  // The home hero is dark: use light text until the header gets its paper background.
+  const light = open || (pathname === "/" && !scrolled);
 
   return (
     <>
       <header
         className={clsx(
           "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,padding] duration-500 ease-paper",
-          scrolled ? "border-wine/10 bg-paper/85 py-3 backdrop-blur-md" : "border-transparent py-5",
+          open ? "border-transparent py-5" : scrolled ? "border-plum/10 bg-paper/85 py-3 backdrop-blur-md" : "border-transparent py-5",
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-          <Logo />
+          <Logo light={light} />
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {nav.slice(1).map((item) => (
@@ -45,12 +47,18 @@ export function Header() {
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={clsx(
                       "relative rounded-full px-4 py-2 text-[0.95rem] transition-colors",
-                      isActive(item.href) ? "text-rosewood" : "text-wine hover:text-rosewood",
+                      isActive(item.href)
+                        ? light
+                          ? "text-mist"
+                          : "text-rose"
+                        : light
+                          ? "text-paper/85 hover:text-paper"
+                          : "text-plum hover:text-rose",
                     )}
                   >
                     {item.label}
                     {isActive(item.href) && (
-                      <motion.span layoutId="nav-underline" className="absolute inset-x-4 -bottom-0.5 h-px cut-line text-rosewood" />
+                      <motion.span layoutId="nav-underline" className="absolute inset-x-4 -bottom-0.5 h-px dash-line text-rose" />
                     )}
                   </Link>
                 </li>
@@ -62,7 +70,7 @@ export function Header() {
               href={whatsappLink(pricingMessage())}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-rosewood px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-rosewood-dark sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-rose px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-rose-deep sm:inline-flex"
             >
               <WhatsAppIcon className="size-4" />
               Get pricing
@@ -73,7 +81,10 @@ export function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative z-60 grid size-11 place-items-center rounded-full border border-wine/15 bg-paper/70 lg:hidden"
+              className={clsx(
+                "grid size-11 place-items-center rounded-full border transition-colors lg:hidden",
+                light ? "border-paper/30 bg-paper/10 text-paper" : "border-plum/15 bg-paper/70",
+              )}
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -89,7 +100,7 @@ export function Header() {
             animate={{ clipPath: "circle(150% at calc(100% - 44px) 44px)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-55 flex flex-col bg-rosewood px-6 pt-28 pb-10 text-paper lg:hidden"
+            className="fixed inset-0 z-45 flex flex-col overflow-y-auto bg-rose px-6 pt-28 pb-10 text-paper lg:hidden"
           >
             <nav aria-label="Mobile" className="flex-1">
               <ul className="space-y-1">

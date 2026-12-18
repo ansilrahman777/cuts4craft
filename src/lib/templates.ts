@@ -170,7 +170,7 @@ export const templates: Template[] = [
     },
   },
   {
-    slug: "kasavu-gold",
+    slug: "kasavu-petal",
     music: "kaayal",
     photos: { gallery: ["keralaSaree", "keralaProposal", "keralaField"] },
     name: "Kasavu",
@@ -1005,7 +1005,7 @@ export const templates: Template[] = [
     theme: "mughal",
     palette: P.mughalRose,
     music: "first-light",
-    description: "Rose-gold arch and lattice, with the bride's portrait in a palace window.",
+    description: "Rose-petal arch and lattice, with the bride's portrait in a palace window.",
     photos: { hero: "brideRed", portrait: "brideRed", gallery: ["garlandCouple", "floralCanopy", "stageFlowers"] },
     content: {
       blessing: "With the blessings of our elders",
@@ -1131,7 +1131,7 @@ export const templates: Template[] = [
     },
   },
   {
-    slug: "premium-gold",
+    slug: "premium-petal",
     name: "Premium Gold",
     category: "nikah",
     theme: "noor",

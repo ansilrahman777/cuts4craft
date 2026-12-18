@@ -1,4 +1,6 @@
-# Cuts 4 Craft — Digital & handcrafted invitations
+# INVITO — Digital invitations
+
+Built and powered by [Brotobros](https://brotobros.com).
 
 Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · Motion (Framer Motion) · GSAP + ScrollTrigger/MotionPath · Lenis smooth scroll · TypeScript
 
@@ -18,7 +20,7 @@ Deploys to Vercel as-is (all pages are statically generated).
 
 | Route | What it is |
 | --- | --- |
-| `/` | Home — GSAP hero (cut-line + scissors), occasions, featured designs, features, process, custom products |
+| `/` | Home — dark hero with a live invitation inside the phone, occasions, photo designs, Nikah collection, features, process, products |
 | `/templates` | All designs with occasion + style filters |
 | `/services` | Occasions overview, ways to work, custom products |
 | `/services/[category]` | 11 SEO landing pages (wedding, nikah, engagement, …) |
@@ -31,7 +33,9 @@ Deploys to Vercel as-is (all pages are statically generated).
 - **Occasions / categories + SEO copy** → `src/lib/categories.ts`
 - **Templates (designs + sample content + palettes)** → `src/lib/templates.ts`
 - **FAQ** → `src/lib/faqs.ts` · **Products, features, steps** → `src/lib/products.ts`
-- **Brand colours & fonts** → `@theme` block in `src/app/globals.css`
+- **Brand colours & fonts** → `@theme` block in `src/app/globals.css` (espresso, cocoa, sand, gold, cream — sampled from the INVITO logo)
+- **Logo & icons** → `src/components/site/InvitoLogo.tsx` (vector wordmark, flower, Brotobros mark), `src/app/icon.svg`, `icon.png`, `apple-icon.png`, `public/icon-*.png`
+- **Volika font** → add `Volika.woff2` (and/or `Volika.otf`) to `public/fonts/volika/` — it's a commercial font, so it isn't bundled. Headings (`font-brand`) use Bodoni Moda until it's there.
 
 ### Adding a new design
 

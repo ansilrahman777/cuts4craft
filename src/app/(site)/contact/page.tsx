@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Contact & Pricing — WhatsApp India & UAE",
-  description: `Get pricing for a digital or printed invitation from Cuts 4 Craft. WhatsApp India ${site.whatsapp[0].display} or UAE ${site.whatsapp[1].display}.`,
+  description: `Get pricing for a digital or printed invitation from INVITO. WhatsApp India ${site.whatsapp[0].display} or UAE ${site.whatsapp[1].display}.`,
   path: "/contact",
 });
 
@@ -28,29 +28,29 @@ export default function ContactPage() {
               href={whatsappLink(pricingMessage(), w.label)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-4 rounded-4xl bg-paper-deep p-7 transition-colors hover:bg-blush"
+              className="group flex items-center justify-between gap-4 rounded-4xl bg-paper-deep p-7 transition-colors hover:bg-mist"
             >
               <div>
-                <p className="text-sm text-wine-soft">WhatsApp {w.label}</p>
+                <p className="text-sm text-plum-soft">WhatsApp {w.label}</p>
                 <p className="mt-1 font-display text-3xl">{w.display}</p>
               </div>
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-rosewood text-paper transition-transform duration-500 ease-paper group-hover:rotate-12">
+              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-rose text-paper transition-transform duration-500 ease-paper group-hover:rotate-12">
                 <WhatsAppIcon className="size-6" />
               </span>
             </a>
           ))}
           {site.email && (
-            <a href={`mailto:${site.email}`} className="block rounded-4xl border border-wine/10 p-7 hover:border-rosewood">
-              <p className="text-sm text-wine-soft">Email</p>
+            <a href={`mailto:${site.email}`} className="block rounded-4xl border border-plum/10 p-7 hover:border-rose">
+              <p className="text-sm text-plum-soft">Email</p>
               <p className="mt-1 font-display text-2xl">{site.email}</p>
             </a>
           )}
-          <p className="px-2 pt-2 text-sm leading-relaxed text-wine-soft">
+          <p className="px-2 pt-2 text-sm leading-relaxed text-plum-soft">
             Helpful to send: names, event dates and times, venues, the design you liked, and your preferred language.
           </p>
         </div>
-        <div className="rounded-[2.5rem] border border-wine/10 bg-white/50 p-6 sm:p-10 lg:col-span-7">
-          <h2 className="font-display text-3xl">Send an enquiry</h2>
+        <div className="rounded-[2.5rem] border border-plum/10 bg-white/50 p-6 sm:p-10 lg:col-span-7">
+          <h2 className="font-brand text-3xl">Send an enquiry</h2>
           <div className="mt-8">
             <ContactForm />
           </div>

@@ -1,22 +1,36 @@
 @import "tailwindcss";
 
+/* Volika — INVITO's brand display face (commercial font, not bundled).
+   Put your licensed files in /public/fonts/volika/ (see the README there).
+   Until then the brand font falls back to Bodoni Moda. */
+@font-face {
+  font-family: "Volika";
+  src:
+    url("/fonts/volika/Volika.woff2") format("woff2"),
+    url("/fonts/volika/Volika.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ----------------------------------------------------------------
-   Brand tokens — Cuts 4 Craft
-   rosewood comes straight from the logo; everything else is tuned
-   around it (paper, wine ink, blush, antique foil, slate).
+   Brand tokens — INVITO
+   Dusky-sky palette: rose and deep rose from the clouds, mauve mist,
+   plum ink and a pale blush highlight, on cloud-white paper.
 ------------------------------------------------------------------ */
 @theme {
-  --color-paper: #fbf6f4;
-  --color-paper-deep: #f4e9e6;
-  --color-blush: #eed9d6;
-  --color-rosewood: #955961;
-  --color-rosewood-dark: #7a434b;
-  --color-wine: #3a1e25;
-  --color-wine-soft: #6b4a50;
-  --color-foil: #b08d57;
-  --color-foil-light: #d8c09a;
-  --color-slate: #2b2f36;
+  --color-paper: #f8f3f2;
+  --color-paper-deep: #efe5e3;
+  --color-mist: #e4d5d3;
+  --color-rose: #8a5658;
+  --color-rose-deep: #6e3539;
+  --color-plum: #3b2a2e;
+  --color-plum-soft: #6e5a5e;
+  --color-petal: #a8706f;
+  --color-blush: #f1d9d5;
+  --color-night: #2d2024;
 
+  --font-brand: "Volika", "Bodoni Moda Variable", "Bodoni Moda", Didot, serif;
   --font-display: "Bodoni Moda Variable", "Bodoni Moda", Didot, "Times New Roman", serif;
   --font-sans: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Pinyon Script", "Great Vibes", cursive;
@@ -93,8 +107,8 @@
   font-size: min(calc(--value(integer) * 1px), calc(--value(integer) * 0.2667cqw));
 }
 
-/* Dashed "cut line" — the brand's signature stroke */
-@utility cut-line {
+/* Dashed "thread" line — the brand's divider stroke */
+@utility dash-line {
   background-image: linear-gradient(to right, currentColor 55%, transparent 0);
   background-size: 12px 1px;
   background-repeat: repeat-x;
@@ -110,10 +124,14 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-paper font-sans text-wine antialiased;
+    @apply bg-paper font-sans text-plum antialiased;
     font-feature-settings: "kern", "liga";
   }
-  h1, h2, h3, h4 {
+  h1, h2 {
+    @apply font-brand;
+    text-wrap: balance;
+  }
+  h3, h4 {
     @apply font-display;
     text-wrap: balance;
   }
@@ -121,10 +139,10 @@
     text-wrap: pretty;
   }
   ::selection {
-    @apply bg-rosewood text-paper;
+    @apply bg-rose text-paper;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-rosewood;
+    @apply outline-2 outline-offset-2 outline-rose;
   }
 }
 

@@ -20,7 +20,7 @@ export const organizationLd = (): Ld => ({
   "@type": "ProfessionalService",
   "@id": `${site.url}/#business`,
   name: site.name,
-  alternateName: ["Cuts4Craft", "cuts_4_craft", "Cuts for Craft"],
+  alternateName: ["Invito", "INVITO Digital Invitations", "Invito invitations"],
   description: site.description,
   url: site.url,
   logo: absoluteUrl("/logo.png"),
@@ -36,7 +36,7 @@ export const organizationLd = (): Ld => ({
     availableLanguage: ["English", "Malayalam", "Hindi", "Arabic"],
   })),
   sameAs: [site.instagram].filter(Boolean),
-  knowsAbout: ["Digital wedding invitations", "Event invitation websites", "Handmade invitation cards", "Paper craft"],
+  knowsAbout: ["Digital wedding invitations", "Event invitation websites", "Printed invitation cards", "Wedding invitation design"],
 });
 
 export const websiteLd = (): Ld => ({
@@ -46,6 +46,7 @@ export const websiteLd = (): Ld => ({
   url: site.url,
   name: site.name,
   publisher: { "@id": `${site.url}/#business` },
+  creator: { "@type": "Organization", name: site.poweredBy.name, url: site.poweredBy.url },
   inLanguage: "en",
 });
 
@@ -81,6 +82,8 @@ export const faqLd = (faqs: { q: string; a: string }[]): Ld => ({
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
+const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — digital invitations` };
+
 /** Consistent per-page metadata with canonical + OG. */
 export function pageMeta({ title, description, path, keywords }: { title: string; description: string; path: string; keywords?: string[] }): Metadata {
   return {
@@ -88,7 +91,15 @@ export function pageMeta({ title, description, path, keywords }: { title: string
     description,
     keywords,
     alternates: { canonical: path },
-    openGraph: { title: `${title} | ${site.name}`, description, url: absoluteUrl(path), siteName: site.name, type: "website", locale: site.locale },
-    twitter: { card: "summary_large_image", title: `${title} | ${site.name}`, description },
+    openGraph: {
+      title: `${title} | ${site.name}`,
+      description,
+      url: absoluteUrl(path),
+      siteName: site.name,
+      type: "website",
+      locale: site.locale,
+      images: [ogImage],
+    },
+    twitter: { card: "summary_large_image", title: `${title} | ${site.name}`, description, images: [ogImage.url] },
   };
 }

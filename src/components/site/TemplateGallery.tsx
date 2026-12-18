@@ -33,9 +33,9 @@ export function TemplateGallery({ initialCategory }: { initialCategory?: Categor
 
   return (
     <div>
-      <div className="sticky top-18 z-30 -mx-5 border-y border-wine/10 bg-paper/90 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8">
+      <div className="sticky top-18 z-30 -mx-5 border-y border-plum/10 bg-paper/90 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8">
         <div className="flex items-center gap-3 overflow-x-auto [scrollbar-width:none] lg:items-start lg:overflow-visible" role="group" aria-label="Filter by occasion">
-          <span className="w-16 shrink-0 text-sm text-wine-soft lg:pt-2">Occasion</span>
+          <span className="w-16 shrink-0 text-sm text-plum-soft lg:pt-2">Occasion</span>
           <FilterRow
             id="cat"
             value={cat}
@@ -44,12 +44,12 @@ export function TemplateGallery({ initialCategory }: { initialCategory?: Categor
           />
         </div>
         <div className="mt-2 flex items-center gap-3 overflow-x-auto [scrollbar-width:none] lg:items-start lg:overflow-visible" role="group" aria-label="Filter by style">
-          <span className="w-16 shrink-0 text-sm text-wine-soft lg:pt-2">Style</span>
+          <span className="w-16 shrink-0 text-sm text-plum-soft lg:pt-2">Style</span>
           <FilterRow id="style" value={style} onChange={(v) => setStyle(v as ThemeId | "all")} options={[{ id: "all", label: "All" }, ...styles]} />
         </div>
       </div>
 
-      <p className="mt-8 text-sm text-wine-soft" aria-live="polite">
+      <p className="mt-8 text-sm text-plum-soft" aria-live="polite">
         {list.length} {list.length === 1 ? "design" : "designs"}
       </p>
 
@@ -71,10 +71,10 @@ export function TemplateGallery({ initialCategory }: { initialCategory?: Categor
       </motion.div>
 
       {list.length === 0 && (
-        <div className="mt-6 rounded-3xl border border-dashed border-wine/25 p-10 text-center">
+        <div className="mt-6 rounded-3xl border border-dashed border-plum/25 p-10 text-center">
           <p className="font-display text-2xl">No preset in this combination yet</p>
-          <p className="mt-2 text-wine-soft">Pick another style, or ask us to design this one for you.</p>
-          <button type="button" onClick={() => setStyle("all")} className="mt-6 rounded-full bg-wine px-6 py-3 text-sm text-paper">
+          <p className="mt-2 text-plum-soft">Pick another style, or ask us to design this one for you.</p>
+          <button type="button" onClick={() => setStyle("all")} className="mt-6 rounded-full bg-plum px-6 py-3 text-sm text-paper">
             Show all styles
           </button>
         </div>
@@ -104,10 +104,10 @@ function FilterRow({
           aria-pressed={value === o.id}
           className={clsx(
             "relative rounded-full px-4 py-2 text-sm whitespace-nowrap transition-colors",
-            value === o.id ? "text-paper" : "text-wine hover:text-rosewood",
+            value === o.id ? "text-paper" : "text-plum hover:text-rose",
           )}
         >
-          {value === o.id && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-full bg-wine" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+          {value === o.id && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-full bg-plum" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
           <span className="relative">{o.label}</span>
         </button>
       ))}

@@ -45,21 +45,21 @@ export function MusicLibrary() {
                 aria-pressed={on}
                 className={clsx(
                   "group relative flex w-full items-center gap-4 overflow-hidden rounded-3xl border p-4 text-left transition-colors",
-                  on ? "border-rosewood bg-rosewood text-paper" : "border-wine/10 bg-white/50 hover:border-rosewood",
+                  on ? "border-rose bg-rose text-paper" : "border-plum/10 bg-white/50 hover:border-rose",
                 )}
               >
                 <span
                   className={clsx(
                     "grid size-12 shrink-0 place-items-center rounded-full transition-colors",
-                    on ? "bg-paper text-rosewood" : "bg-rosewood text-paper",
+                    on ? "bg-paper text-rose" : "bg-rose text-paper",
                   )}
                 >
                   {on ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
                 </span>
                 <span className="min-w-0">
                   <span className="block font-display text-xl">{tracks[id].title}</span>
-                  <span className={clsx("block text-sm", on ? "text-paper/80" : "text-wine-soft")}>{tracks[id].mood}</span>
-                  <span className={clsx("block text-xs", on ? "text-paper/70" : "text-wine-soft/80")}>{tracks[id].suits}</span>
+                  <span className={clsx("block text-sm", on ? "text-paper/80" : "text-plum-soft")}>{tracks[id].mood}</span>
+                  <span className={clsx("block text-xs", on ? "text-paper/70" : "text-plum-soft/80")}>{tracks[id].suits}</span>
                 </span>
                 {on && <span className="absolute inset-x-0 bottom-0 h-1 origin-left bg-paper/60" style={{ transform: `scaleX(${progress})` }} />}
               </button>

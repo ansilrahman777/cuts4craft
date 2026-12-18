@@ -30,7 +30,7 @@ function Equalizer({ on }: { on: boolean }) {
   );
 }
 
-export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: boolean }) {
+export function InvitationShell({ tpl, demo = true, shareUrl }: { tpl: Template; demo?: boolean; shareUrl?: string }) {
   const spec = themes[tpl.theme];
   const full = spec.layout === "full";
   const [opened, setOpened] = useState(false);
@@ -119,7 +119,8 @@ export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: bo
   }
 
   async function share() {
-    const data = { title: tpl.content.headline, text: `You're invited — ${tpl.content.headline}`, url: window.location.href };
+    const url = shareUrl ? new URL(shareUrl, window.location.origin).href : window.location.href;
+    const data = { title: tpl.content.headline, text: `You're invited — ${tpl.content.headline}`, url };
     try {
       if (navigator.share) await navigator.share(data);
       else {
@@ -236,7 +237,7 @@ export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: bo
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="fixed top-6 left-1/2 z-90 -translate-x-1/2 rounded-full bg-wine px-4 py-2 font-sans text-sm text-paper"
+            className="fixed top-6 left-1/2 z-90 -translate-x-1/2 rounded-full bg-plum px-4 py-2 font-sans text-sm text-paper"
           >
             {toast}
           </motion.div>
@@ -245,7 +246,7 @@ export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: bo
 
       {demo && (
         <div className="fixed inset-x-0 bottom-3 z-60 flex justify-center px-3 font-sans">
-          <div className="relative flex w-full max-w-lg items-center gap-1.5 rounded-full bg-wine/95 p-1.5 text-paper shadow-2xl ring-1 ring-white/10 backdrop-blur">
+          <div className="relative flex w-full max-w-lg items-center gap-1.5 rounded-full bg-plum/95 p-1.5 text-paper shadow-2xl ring-1 ring-white/10 backdrop-blur">
             <Link href="/templates" className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-white/10" aria-label="Back to all designs">
               <ArrowLeft className="size-4" />
             </Link>
@@ -255,7 +256,7 @@ export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: bo
                 onClick={() => (playing ? pause() : play())}
                 aria-label={playing ? "Pause music" : "Play music"}
                 aria-pressed={playing}
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-blush hover:bg-white/15"
+                className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-mist hover:bg-white/15"
               >
                 {playing ? <Equalizer on /> : <VolumeX className="size-4" />}
               </button>
@@ -267,9 +268,9 @@ export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: bo
               aria-label="Choose background music"
               className="flex min-w-0 flex-1 items-center gap-2 rounded-full px-2 py-2 text-left text-sm hover:bg-white/10"
             >
-              {!track && <Music2 className="size-4 shrink-0 text-blush" />}
+              {!track && <Music2 className="size-4 shrink-0 text-mist" />}
               <span className="truncate">
-                <span className="text-blush/70">Music </span>
+                <span className="text-mist/70">Music </span>
                 {track ? tracks[track].title : "Off"}
               </span>
             </button>
@@ -277,7 +278,7 @@ export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: bo
               href={whatsappLink(pricingMessage(tpl.name))}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-rosewood px-4 py-2.5 text-sm font-medium hover:bg-rosewood-dark"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-rose px-4 py-2.5 text-sm font-medium hover:bg-rose-deep"
             >
               <WhatsAppIcon className="size-4" />
               <span className="hidden min-[380px]:inline">Order this design</span>
@@ -290,9 +291,9 @@ export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: bo
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
-                  className="absolute inset-x-0 bottom-full mb-2 overflow-hidden rounded-3xl bg-wine p-2 shadow-2xl ring-1 ring-white/10"
+                  className="absolute inset-x-0 bottom-full mb-2 overflow-hidden rounded-3xl bg-plum p-2 shadow-2xl ring-1 ring-white/10"
                 >
-                  <p className="px-3 pt-2 pb-1 text-xs text-blush/70">
+                  <p className="px-3 pt-2 pb-1 text-xs text-mist/70">
                     Background music — original tracks, or send us your own song
                   </p>
                   <ul className="max-h-[50svh] overflow-y-auto">
@@ -303,7 +304,7 @@ export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: bo
                           onClick={() => chooseTrack(id)}
                           className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left hover:bg-white/10"
                         >
-                          <span className="grid size-5 shrink-0 place-items-center">{track === id && <Check className="size-4 text-blush" />}</span>
+                          <span className="grid size-5 shrink-0 place-items-center">{track === id && <Check className="size-4 text-mist" />}</span>
                           <span className="min-w-0">
                             <span className="block text-sm font-medium">{tracks[id].title}</span>
                             <span className="block truncate text-xs text-paper/60">
@@ -319,7 +320,7 @@ export function InvitationShell({ tpl, demo = true }: { tpl: Template; demo?: bo
                         onClick={() => chooseTrack(null)}
                         className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left hover:bg-white/10"
                       >
-                        <span className="grid size-5 shrink-0 place-items-center">{!track && <Check className="size-4 text-blush" />}</span>
+                        <span className="grid size-5 shrink-0 place-items-center">{!track && <Check className="size-4 text-mist" />}</span>
                         <span className="text-sm font-medium">No music</span>
                       </button>
                     </li>

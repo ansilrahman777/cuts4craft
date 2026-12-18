@@ -9,5 +9,5 @@ export function whatsappLink(message: string, region: WhatsAppRegion = "India") 
 
 export const pricingMessage = (subject?: string) =>
   subject
-    ? `Hi Cuts 4 Craft! I'd like pricing for the "${subject}" invitation.`
-    : "Hi Cuts 4 Craft! I'd like to know the pricing for an invitation.";
+    ? `Hi INVITO! I'd like pricing for the "${subject}" invitation.`
+    : "Hi INVITO! I'd like to know the pricing for an invitation.";

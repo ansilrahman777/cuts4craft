@@ -38,10 +38,10 @@ export function TemplatePreview({ tpl, className }: { tpl: Template; className?:
 
 export function PhoneFrame({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={clsx("relative rounded-[2.6rem] bg-wine p-2.5 shadow-2xl shadow-wine/30 ring-1 ring-black/10", className)}>
+    <div className={clsx("relative rounded-[2.6rem] bg-plum p-2.5 shadow-2xl shadow-plum/30 ring-1 ring-black/10", className)}>
       <div className="relative overflow-hidden rounded-[2.1rem] bg-paper">
         {children}
-        <span className="absolute top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rounded-full bg-wine" />
+        <span className="absolute top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rounded-full bg-plum" />
       </div>
     </div>
   );

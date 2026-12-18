@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = getCategory(tpl.category);
   return {
     title: `${tpl.name} — ${cat?.name} invitation demo`,
-    description: `Live demo of the ${tpl.name} ${cat?.name.toLowerCase()} invitation by Cuts 4 Craft. ${tpl.description}`,
+    description: `Live demo of the ${tpl.name} ${cat?.name.toLowerCase()} invitation by INVITO. ${tpl.description}`,
     alternates: { canonical: `/demo/${tpl.slug}` },
     // Demos are previews of a design — keep the design pages (categories, gallery) as the indexed versions.
     robots: { index: false, follow: true },

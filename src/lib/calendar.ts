@@ -24,9 +24,9 @@ export function downloadIcs(e: InvEvent, title: string) {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Cuts 4 Craft//Invitation//EN",
+    "PRODID:-//INVITO//Invitation//EN",
     "BEGIN:VEVENT",
-    `UID:${stamp(e.date, e.start)}-${Math.random().toString(36).slice(2)}@cuts4craft`,
+    `UID:${stamp(e.date, e.start)}-${Math.random().toString(36).slice(2)}@invito`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").split(".")[0]}Z`,
     `DTSTART:${stamp(e.date, e.start)}`,
     `DTEND:${stamp(e.date, endTime(e))}`,

@@ -1,15 +1,16 @@
 export const site = {
-  name: "Cuts 4 Craft",
-  shortName: "Cuts4Craft",
-  legalName: "Cuts 4 Craft — Art & Craft",
-  tagline: "Digital & handcrafted invitations",
+  name: "INVITO",
+  shortName: "INVITO",
+  legalName: "INVITO — Digital Invitations",
+  tagline: "Digital invitations",
   description:
-    "Cuts 4 Craft designs digital invitation websites and handcrafted cards for weddings, Nikah, engagements, birthdays, baby showers, housewarmings and every celebration — with live demos, RSVP, countdown, maps and WhatsApp sharing. Serving India and the UAE.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuts4craft.com").replace(/\/$/, ""),
+    "INVITO designs digital invitation websites and matching printed cards for weddings, Nikah, engagements, birthdays, baby showers, housewarmings and every celebration — with live demos, RSVP, countdown, maps and WhatsApp sharing. Serving India and the UAE.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.invito.ae").replace(/\/$/, ""),
   locale: "en_IN",
   // Set these when ready — empty values are hidden across the site.
   instagram: "",
   email: "",
+  poweredBy: { name: "Brotobros", url: "https://brotobros.com" },
   whatsapp: [
     { label: "India", number: "918592959403", display: "+91 85929 59403" },
     { label: "UAE", number: "971581361438", display: "+971 58 136 1438" },
