@@ -133,7 +133,7 @@ export function Products({ compact = false }: { compact?: boolean }) {
 
 export function NikahCollection() {
   const nikah = templatesByCategory("nikah");
-  const picks = ["malabar-film", "premium-petal", "mughal-arch", "emerald-arch"]
+  const picks = ["malabar-film", "premium-gold", "mughal-arch", "emerald-arch"]
     .map((slug) => nikah.find((t) => t.slug === slug))
     .filter((t) => t !== undefined);
   return (

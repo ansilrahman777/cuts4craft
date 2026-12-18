@@ -19,7 +19,7 @@ gsap.registerPlugin(useGSAP, MotionPathPlugin);
 
 const WORDS = ["Invitations", "your", "guests", "can't", "wait", "to", "open."];
 const THREAD_PATH = "M70 610 C18 440 30 190 140 104 C250 18 430 22 512 108 C594 194 600 430 548 586";
-const PICKS = ["malabar-film", "premium-petal", "mughal-arch", "maharani-maroon", "kasavu-petal", "sweet-one"]
+const PICKS = ["malabar-film", "premium-gold", "mughal-arch", "maharani-maroon", "kasavu-gold", "sweet-one"]
   .map(getTemplate)
   .filter(Boolean) as Template[];
 const CALLOUTS = [

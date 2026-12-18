@@ -12,17 +12,17 @@ import { StarField } from "../invitation/themes/celestial";
 import { KasavuBorder } from "../invitation/themes/kasavu";
 import { ConfettiField } from "../invitation/themes/confetti";
 
-type Scene = "balloons" | "night" | "lamp" | "door";
+type Scene = "balloons" | "night" | "lamp" | "door" | "stage";
 
 /** What fills each occasion's arch: a photo, or a small animated scene where a photo wouldn't fit. */
 const visuals: Record<CategorySlug, { photo?: PhotoId; scene?: Scene; vars?: Record<string, string>; light?: boolean }> = {
-  wedding: { photo: "garlandCouple" },
-  nikah: { photo: "nikahCoupleWhite" },
-  engagement: { photo: "ringsTable" },
-  "save-the-date": { photo: "keralaField" },
-  "haldi-mehendi": { photo: "hennaHands" },
-  anniversary: { photo: "ringsBook" },
-  corporate: { photo: "walkwayNight" },
+  wedding: { photo: "hinduBrideRed" },
+  nikah: { photo: "nikahEmerald" },
+  engagement: { photo: "nikahSage" },
+  "save-the-date": { photo: "nikahIceBlue" },
+  "haldi-mehendi": { photo: "haldiCouple" },
+  anniversary: { photo: "receptionCouple" },
+  corporate: { scene: "stage", light: true },
   birthday: {
     scene: "balloons",
     vars: { "--inv-accent": "#ef6f9a", "--inv-accent-2": "#ffc94d", "--inv-muted": "#b98aa0" },
@@ -75,6 +75,18 @@ function SceneArt({ scene }: { scene: Scene }) {
           <div className="absolute top-[10%] left-1/2 h-[46%] -translate-x-1/2 transition-transform duration-700 ease-paper group-hover:scale-110">
             <Lamp className="h-full w-auto" />
           </div>
+        </div>
+      );
+    case "stage":
+      return (
+        <div className="absolute inset-0 bg-linear-to-b from-[#1c1418] via-[#2d2024] to-[#4a3036]">
+          {/* spotlights sweep in on hover */}
+          <div className="absolute top-0 left-[18%] h-[85%] w-[40%] origin-top -rotate-12 bg-linear-to-b from-white/35 to-transparent transition-transform duration-1000 ease-paper [clip-path:polygon(45%_0,55%_0,100%_100%,0_100%)] group-hover:-rotate-4" />
+          <div className="absolute top-0 right-[18%] h-[85%] w-[40%] origin-top rotate-12 bg-linear-to-b from-[#f1d9d5]/35 to-transparent transition-transform duration-1000 ease-paper [clip-path:polygon(45%_0,55%_0,100%_100%,0_100%)] group-hover:rotate-4" />
+          <div className="absolute inset-x-[14%] bottom-[30%] h-[3%] rounded-full bg-white/25 blur-sm" />
+          <div className="absolute bottom-[26%] left-1/2 h-[14%] w-[18%] -translate-x-1/2 rounded-t-md bg-[#f1d9d5]/80" />
+          <Sparkle className="absolute top-[18%] left-[30%] size-3 text-white/80" />
+          <Sparkle className="absolute top-[26%] right-[26%] size-2 text-white/70" />
         </div>
       );
     case "door":

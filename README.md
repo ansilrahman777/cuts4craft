@@ -50,7 +50,9 @@ Layouts: phones get a full-screen cover then the details; from tablet width up, 
 
 ### Photos
 
-`src/lib/photos.ts` lists the sample photos (Unsplash, free for commercial use). In a template: `photos: { hero, portrait, gallery: [...] }` and optional `story: [...]`. For a client, add their photos to `/public/clients/<name>/` and register them in `photos.ts` with `src: "/clients/<name>/1.jpg"`. If a photo ever fails to load, an on-theme placeholder is shown instead of a broken image.
+All photography is INVITO's own, stored in `public/photos/` as WebP at three widths (`<name>-480.webp`, `-800`, `-1122`) and listed in `src/lib/photos.ts`, grouped by ceremony (Muslim, Christian, Hindu, haldi). Each design only uses photos that match its religion and occasion; birthday, baby shower, naming, housewarming and corporate designs stay illustrated.
+
+To add a photo: export it as WebP at 480, 800 and 1122px wide into `public/photos/`, add an entry in `photos.ts` (set `pos` so faces stay in frame), then reference it from a template's `photos: { hero, portrait, gallery }` or `story`. For a client's real invitation, do the same with their pictures.
 
 ### Music
 

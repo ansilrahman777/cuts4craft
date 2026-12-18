@@ -417,7 +417,7 @@ function Lightbox({ ids, index, onIndex }: { ids: PhotoId[]; index: number | nul
             <Photo id={ids[index]} width={1800} sizes="100vw" className="max-h-[82svh] w-auto max-w-full rounded-lg object-contain!" />
           </motion.div>
           <p className="mt-4 max-w-lg text-center font-sans text-xs text-white/60">
-            {photos[ids[index]].alt} · Photo: {photos[ids[index]].credit} / Unsplash
+            {photos[ids[index]].alt}
           </p>
           <button type="button" aria-label="Close" onClick={() => onIndex(null)} className="absolute top-4 right-4 grid size-11 place-items-center rounded-full bg-white/10 text-white">
             <X className="size-5" />

@@ -28,7 +28,7 @@ const beliefs = [
 ];
 
 export default function AboutPage() {
-  const a = getTemplate("kasavu-petal")!;
+  const a = getTemplate("kasavu-gold")!;
   const b = getTemplate("emerald-arch")!;
   return (
     <>
